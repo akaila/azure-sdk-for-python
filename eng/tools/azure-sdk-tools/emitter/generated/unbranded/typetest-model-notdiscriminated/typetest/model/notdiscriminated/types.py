@@ -14,7 +14,7 @@ class Pet(TypedDict, total=False):
     """Required."""
 
 
-class Cat(Pet):
+class Cat(Pet, total=False):
     """The second level model in the normal multiple levels inheritance.
 
     :ivar name: Required.
@@ -27,7 +27,7 @@ class Cat(Pet):
     """Required."""
 
 
-class Siamese(Cat):
+class Siamese(Cat, total=False):
     """The third level model in the normal multiple levels inheritance.
 
     :ivar name: Required.

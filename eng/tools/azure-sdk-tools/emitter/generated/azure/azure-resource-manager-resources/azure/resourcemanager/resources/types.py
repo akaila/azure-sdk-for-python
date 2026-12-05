@@ -7,65 +7,11 @@
 # Changes may cause incorrect behavior and will be lost if the code is regenerated.
 # --------------------------------------------------------------------------
 
-import datetime
-from typing import Any, Optional, TYPE_CHECKING, Union
+from typing import TYPE_CHECKING, Union
 from typing_extensions import Required, TypedDict
 
 if TYPE_CHECKING:
     from .models import CreatedByType, ProvisioningState
-
-
-class ErrorAdditionalInfo(TypedDict, total=False):
-    """The resource management error additional info.
-
-    :ivar type: The additional info type.
-    :vartype type: str
-    :ivar info: The additional info.
-    :vartype info: any
-    """
-
-    type: Optional[str]
-    """The additional info type."""
-    info: Optional[Any]
-    """The additional info."""
-
-
-class ErrorDetail(TypedDict, total=False):
-    """The error detail.
-
-    :ivar code: The error code.
-    :vartype code: str
-    :ivar message: The error message.
-    :vartype message: str
-    :ivar target: The error target.
-    :vartype target: str
-    :ivar details: The error details.
-    :vartype details: list[~azure.resourcemanager.resources.models.ErrorDetail]
-    :ivar additional_info: The error additional info.
-    :vartype additional_info: list[~azure.resourcemanager.resources.models.ErrorAdditionalInfo]
-    """
-
-    code: Optional[str]
-    """The error code."""
-    message: Optional[str]
-    """The error message."""
-    target: Optional[str]
-    """The error target."""
-    details: Optional[list["ErrorDetail"]]
-    """The error details."""
-    additionalInfo: Optional[list["ErrorAdditionalInfo"]]
-    """The error additional info."""
-
-
-class ErrorResponse(TypedDict, total=False):
-    """Error response.
-
-    :ivar error: The error object.
-    :vartype error: ~azure.resourcemanager.resources.models.ErrorDetail
-    """
-
-    error: Optional["ErrorDetail"]
-    """The error object."""
 
 
 class Resource(TypedDict, total=False):
@@ -79,24 +25,24 @@ class Resource(TypedDict, total=False):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     """
 
-    id: Optional[str]
+    id: str
     """Fully qualified resource ID for the resource. Ex -
      /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}."""
-    name: Optional[str]
+    name: str
     """The name of the resource."""
-    type: Optional[str]
+    type: str
     """The type of the resource. E.g. \"Microsoft.Compute/virtualMachines\" or
      \"Microsoft.Storage/storageAccounts\"."""
-    systemData: Optional["SystemData"]
+    systemData: "SystemData"
     """Azure Resource Manager metadata containing createdBy and modifiedBy information."""
 
 
-class ExtensionResource(Resource):
+class ExtensionResource(Resource, total=False):
     """The base extension resource.
 
     :ivar id: Fully qualified resource ID for the resource. Ex -
@@ -107,13 +53,13 @@ class ExtensionResource(Resource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     """
 
 
-class ExtensionsResource(ExtensionResource):
+class ExtensionsResource(ExtensionResource, total=False):
     """Concrete extension resource types can be created by aliasing this type using a specific
     property type.
 
@@ -125,14 +71,14 @@ class ExtensionsResource(ExtensionResource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     :ivar properties: The resource-specific properties for this resource.
-    :vartype properties: ~azure.resourcemanager.resources.models.ExtensionsResourceProperties
+    :vartype properties: "ExtensionsResourceProperties"
     """
 
-    properties: Optional["ExtensionsResourceProperties"]
+    properties: "ExtensionsResourceProperties"
     """The resource-specific properties for this resource."""
 
 
@@ -141,19 +87,19 @@ class ExtensionsResourceProperties(TypedDict, total=False):
 
     :ivar description: The description of the resource.
     :vartype description: str
-    :ivar provisioning_state: The status of the last operation. Known values are: "Succeeded",
+    :ivar provisioningState: The status of the last operation. Known values are: "Succeeded",
      "Failed", "Canceled", "Provisioning", "Updating", "Deleting", and "Accepted".
-    :vartype provisioning_state: str or ~azure.resourcemanager.resources.models.ProvisioningState
+    :vartype provisioningState: Union[str, "ProvisioningState"]
     """
 
-    description: Optional[str]
+    description: str
     """The description of the resource."""
-    provisioningState: Optional[Union[str, "ProvisioningState"]]
+    provisioningState: Union[str, "ProvisioningState"]
     """The status of the last operation. Known values are: \"Succeeded\", \"Failed\", \"Canceled\",
      \"Provisioning\", \"Updating\", \"Deleting\", and \"Accepted\"."""
 
 
-class ProxyResource(Resource):
+class ProxyResource(Resource, total=False):
     """Proxy Resource.
 
     :ivar id: Fully qualified resource ID for the resource. Ex -
@@ -164,13 +110,13 @@ class ProxyResource(Resource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     """
 
 
-class LocationResource(ProxyResource):
+class LocationResource(ProxyResource, total=False):
     """Concrete proxy resource types can be created by aliasing this type using a specific property
     type.
 
@@ -182,14 +128,14 @@ class LocationResource(ProxyResource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     :ivar properties: The resource-specific properties for this resource.
-    :vartype properties: ~azure.resourcemanager.resources.models.LocationResourceProperties
+    :vartype properties: "LocationResourceProperties"
     """
 
-    properties: Optional["LocationResourceProperties"]
+    properties: "LocationResourceProperties"
     """The resource-specific properties for this resource."""
 
 
@@ -198,19 +144,19 @@ class LocationResourceProperties(TypedDict, total=False):
 
     :ivar description: The description of the resource.
     :vartype description: str
-    :ivar provisioning_state: The status of the last operation. Known values are: "Succeeded",
+    :ivar provisioningState: The status of the last operation. Known values are: "Succeeded",
      "Failed", "Canceled", "Provisioning", "Updating", "Deleting", and "Accepted".
-    :vartype provisioning_state: str or ~azure.resourcemanager.resources.models.ProvisioningState
+    :vartype provisioningState: Union[str, "ProvisioningState"]
     """
 
-    description: Optional[str]
+    description: str
     """The description of the resource."""
-    provisioningState: Optional[Union[str, "ProvisioningState"]]
+    provisioningState: Union[str, "ProvisioningState"]
     """The status of the last operation. Known values are: \"Succeeded\", \"Failed\", \"Canceled\",
      \"Provisioning\", \"Updating\", \"Deleting\", and \"Accepted\"."""
 
 
-class NestedProxyResource(ProxyResource):
+class NestedProxyResource(ProxyResource, total=False):
     """Nested child of Top Level Tracked Resource.
 
     :ivar id: Fully qualified resource ID for the resource. Ex -
@@ -221,31 +167,31 @@ class NestedProxyResource(ProxyResource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     :ivar properties: The resource-specific properties for this resource.
-    :vartype properties: ~azure.resourcemanager.resources.models.NestedProxyResourceProperties
+    :vartype properties: "NestedProxyResourceProperties"
     """
 
-    properties: Optional["NestedProxyResourceProperties"]
+    properties: "NestedProxyResourceProperties"
     """The resource-specific properties for this resource."""
 
 
 class NestedProxyResourceProperties(TypedDict, total=False):
     """Nested Proxy Resource Properties.
 
-    :ivar provisioning_state: Provisioning State of the nested child Resource. Known values are:
+    :ivar provisioningState: Provisioning State of the nested child Resource. Known values are:
      "Succeeded", "Failed", "Canceled", "Provisioning", "Updating", "Deleting", and "Accepted".
-    :vartype provisioning_state: str or ~azure.resourcemanager.resources.models.ProvisioningState
+    :vartype provisioningState: Union[str, "ProvisioningState"]
     :ivar description: Nested resource description.
     :vartype description: str
     """
 
-    provisioningState: Optional[Union[str, "ProvisioningState"]]
+    provisioningState: Union[str, "ProvisioningState"]
     """Provisioning State of the nested child Resource. Known values are: \"Succeeded\", \"Failed\",
      \"Canceled\", \"Provisioning\", \"Updating\", \"Deleting\", and \"Accepted\"."""
-    description: Optional[str]
+    description: str
     """Nested resource description."""
 
 
@@ -264,7 +210,7 @@ class NotificationDetails(TypedDict, total=False):
     """If true, the notification is urgent. Required."""
 
 
-class TrackedResource(Resource):
+class TrackedResource(Resource, total=False):
     """Tracked Resource.
 
     :ivar id: Fully qualified resource ID for the resource. Ex -
@@ -275,22 +221,22 @@ class TrackedResource(Resource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     :ivar tags: Resource tags.
     :vartype tags: dict[str, str]
     :ivar location: The geo-location where the resource lives. Required.
     :vartype location: str
     """
 
-    tags: Optional[dict[str, str]]
+    tags: dict[str, str]
     """Resource tags."""
     location: Required[str]
     """The geo-location where the resource lives. Required."""
 
 
-class SingletonTrackedResource(TrackedResource):
+class SingletonTrackedResource(TrackedResource, total=False):
     """Concrete tracked resource types can be created by aliasing this type using a specific property
     type.
 
@@ -302,74 +248,74 @@ class SingletonTrackedResource(TrackedResource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     :ivar tags: Resource tags.
     :vartype tags: dict[str, str]
     :ivar location: The geo-location where the resource lives. Required.
     :vartype location: str
     :ivar properties: The resource-specific properties for this resource.
-    :vartype properties: ~azure.resourcemanager.resources.models.SingletonTrackedResourceProperties
+    :vartype properties: "SingletonTrackedResourceProperties"
     """
 
-    properties: Optional["SingletonTrackedResourceProperties"]
+    properties: "SingletonTrackedResourceProperties"
     """The resource-specific properties for this resource."""
 
 
 class SingletonTrackedResourceProperties(TypedDict, total=False):
     """Singleton Arm Resource Properties.
 
-    :ivar provisioning_state: The status of the last operation. Known values are: "Succeeded",
+    :ivar provisioningState: The status of the last operation. Known values are: "Succeeded",
      "Failed", "Canceled", "Provisioning", "Updating", "Deleting", and "Accepted".
-    :vartype provisioning_state: str or ~azure.resourcemanager.resources.models.ProvisioningState
+    :vartype provisioningState: Union[str, "ProvisioningState"]
     :ivar description: The description of the resource.
     :vartype description: str
     """
 
-    provisioningState: Optional[Union[str, "ProvisioningState"]]
+    provisioningState: Union[str, "ProvisioningState"]
     """The status of the last operation. Known values are: \"Succeeded\", \"Failed\", \"Canceled\",
      \"Provisioning\", \"Updating\", \"Deleting\", and \"Accepted\"."""
-    description: Optional[str]
+    description: str
     """The description of the resource."""
 
 
 class SystemData(TypedDict, total=False):
     """Metadata pertaining to creation and last modification of the resource.
 
-    :ivar created_by: The identity that created the resource.
-    :vartype created_by: str
-    :ivar created_by_type: The type of identity that created the resource. Known values are:
-     "User", "Application", "ManagedIdentity", and "Key".
-    :vartype created_by_type: str or ~azure.resourcemanager.resources.models.CreatedByType
-    :ivar created_at: The timestamp of resource creation (UTC).
-    :vartype created_at: ~datetime.datetime
-    :ivar last_modified_by: The identity that last modified the resource.
-    :vartype last_modified_by: str
-    :ivar last_modified_by_type: The type of identity that last modified the resource. Known values
+    :ivar createdBy: The identity that created the resource.
+    :vartype createdBy: str
+    :ivar createdByType: The type of identity that created the resource. Known values are: "User",
+     "Application", "ManagedIdentity", and "Key".
+    :vartype createdByType: Union[str, "CreatedByType"]
+    :ivar createdAt: The timestamp of resource creation (UTC).
+    :vartype createdAt: str
+    :ivar lastModifiedBy: The identity that last modified the resource.
+    :vartype lastModifiedBy: str
+    :ivar lastModifiedByType: The type of identity that last modified the resource. Known values
      are: "User", "Application", "ManagedIdentity", and "Key".
-    :vartype last_modified_by_type: str or ~azure.resourcemanager.resources.models.CreatedByType
-    :ivar last_modified_at: The timestamp of resource last modification (UTC).
-    :vartype last_modified_at: ~datetime.datetime
+    :vartype lastModifiedByType: Union[str, "CreatedByType"]
+    :ivar lastModifiedAt: The timestamp of resource last modification (UTC).
+    :vartype lastModifiedAt: str
     """
 
-    createdBy: Optional[str]
+    createdBy: str
     """The identity that created the resource."""
-    createdByType: Optional[Union[str, "CreatedByType"]]
+    createdByType: Union[str, "CreatedByType"]
     """The type of identity that created the resource. Known values are: \"User\", \"Application\",
      \"ManagedIdentity\", and \"Key\"."""
-    createdAt: Optional[datetime.datetime]
+    createdAt: str
     """The timestamp of resource creation (UTC)."""
-    lastModifiedBy: Optional[str]
+    lastModifiedBy: str
     """The identity that last modified the resource."""
-    lastModifiedByType: Optional[Union[str, "CreatedByType"]]
+    lastModifiedByType: Union[str, "CreatedByType"]
     """The type of identity that last modified the resource. Known values are: \"User\",
      \"Application\", \"ManagedIdentity\", and \"Key\"."""
-    lastModifiedAt: Optional[datetime.datetime]
+    lastModifiedAt: str
     """The timestamp of resource last modification (UTC)."""
 
 
-class TopLevelTrackedResource(TrackedResource):
+class TopLevelTrackedResource(TrackedResource, total=False):
     """Concrete tracked resource types can be created by aliasing this type using a specific property
     type.
 
@@ -381,33 +327,33 @@ class TopLevelTrackedResource(TrackedResource):
     :ivar type: The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or
      "Microsoft.Storage/storageAccounts".
     :vartype type: str
-    :ivar system_data: Azure Resource Manager metadata containing createdBy and modifiedBy
+    :ivar systemData: Azure Resource Manager metadata containing createdBy and modifiedBy
      information.
-    :vartype system_data: ~azure.resourcemanager.resources.models.SystemData
+    :vartype systemData: "SystemData"
     :ivar tags: Resource tags.
     :vartype tags: dict[str, str]
     :ivar location: The geo-location where the resource lives. Required.
     :vartype location: str
     :ivar properties: The resource-specific properties for this resource.
-    :vartype properties: ~azure.resourcemanager.resources.models.TopLevelTrackedResourceProperties
+    :vartype properties: "TopLevelTrackedResourceProperties"
     """
 
-    properties: Optional["TopLevelTrackedResourceProperties"]
+    properties: "TopLevelTrackedResourceProperties"
     """The resource-specific properties for this resource."""
 
 
 class TopLevelTrackedResourceProperties(TypedDict, total=False):
     """Top Level Arm Resource Properties.
 
-    :ivar provisioning_state: The status of the last operation. Known values are: "Succeeded",
+    :ivar provisioningState: The status of the last operation. Known values are: "Succeeded",
      "Failed", "Canceled", "Provisioning", "Updating", "Deleting", and "Accepted".
-    :vartype provisioning_state: str or ~azure.resourcemanager.resources.models.ProvisioningState
+    :vartype provisioningState: Union[str, "ProvisioningState"]
     :ivar description: The description of the resource.
     :vartype description: str
     """
 
-    provisioningState: Optional[Union[str, "ProvisioningState"]]
+    provisioningState: Union[str, "ProvisioningState"]
     """The status of the last operation. Known values are: \"Succeeded\", \"Failed\", \"Canceled\",
      \"Provisioning\", \"Updating\", \"Deleting\", and \"Accepted\"."""
-    description: Optional[str]
+    description: str
     """The description of the resource."""
